@@ -17,6 +17,65 @@ namespace BMI
         public frmBMI()
         {
             InitializeComponent();
+            this.Resize += frmBMI_Resize;
+        }
+
+        private bool _isDark = false;
+
+        private void btnToggleDark_Click(object sender, EventArgs e)
+        {
+            _isDark = !_isDark;
+            ApplyDarkMode(_isDark);
+            // toggle text
+            btnToggleDark.Text = _isDark ? "日間模式" : "夜間模式";
+        }
+
+        private void ApplyDarkMode(bool dark)
+        {
+            Color back = dark ? Color.FromArgb(30, 30, 30) : SystemColors.Control;
+            Color fore = dark ? Color.FromArgb(230, 230, 230) : SystemColors.ControlText;
+
+            this.BackColor = back;
+            foreach (Control c in this.Controls)
+            {
+                UpdateControlColors(c, back, fore, dark);
+            }
+        }
+
+        private void UpdateControlColors(Control c, Color back, Color fore, bool dark)
+        {
+            // Skip some controls to preserve appearance
+            if (c is Button)
+            {
+                // Keep toggle button distinct
+                if (c == btnToggleDark)
+                {
+                    c.BackColor = dark ? Color.FromArgb(50, 50, 50) : SystemColors.ControlLight;
+                    c.ForeColor = fore;
+                }
+                else
+                {
+                    c.BackColor = dark ? Color.FromArgb(63, 63, 70) : SystemColors.ControlLight;
+                    c.ForeColor = fore;
+                }
+            }
+            else if (c is GroupBox)
+            {
+                c.BackColor = back;
+                c.ForeColor = fore;
+                foreach (Control child in c.Controls)
+                    UpdateControlColors(child, back, fore, dark);
+            }
+            else if (c is Label || c is TextBox || c is CheckBox)
+            {
+                c.BackColor = dark ? Color.FromArgb(37, 37, 38) : SystemColors.Window;
+                c.ForeColor = fore;
+            }
+            else
+            {
+                c.BackColor = back;
+                c.ForeColor = fore;
+            }
         }
 
         private void frmBMI_KeyDown(object sender, KeyEventArgs e)
@@ -26,6 +85,18 @@ namespace BMI
                 // Call the click handler directly to avoid referencing designer field
                 btnCalculate_Click(this, EventArgs.Empty);
                 e.Handled = true;
+            }
+        }
+
+        private void frmBMI_Resize(object sender, EventArgs e)
+        {
+            // keep toggle button pinned to top-right (10px margin)
+            if (btnToggleDark != null)
+            {
+                int marginRight = 10;
+                int marginBottom = 10;
+                btnToggleDark.Location = new Point(this.ClientSize.Width - btnToggleDark.Width - marginRight, this.ClientSize.Height - btnToggleDark.Height - marginBottom);
+                btnToggleDark.BringToFront();
             }
         }
 
@@ -148,7 +219,7 @@ namespace BMI
 
         private void BMI_Load(object sender, EventArgs e)
         {
-
+            // Initialization code can be added here if needed
         }
 
         private void lblResult_Click(object sender, EventArgs e)

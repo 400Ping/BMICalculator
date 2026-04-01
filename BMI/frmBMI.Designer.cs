@@ -13,6 +13,7 @@
         private System.Windows.Forms.Label lblWeight;
         private System.Windows.Forms.TextBox txtWeight;
         private System.Windows.Forms.Button btnRun;
+        private System.Windows.Forms.Button btnToggleDark;
         private System.Windows.Forms.Label lblResult;
         private System.Windows.Forms.Label lblResultTitle;
 
@@ -43,6 +44,7 @@
             this.lblWeight = new System.Windows.Forms.Label();
             this.txtWeight = new System.Windows.Forms.TextBox();
             this.btnRun = new System.Windows.Forms.Button();
+            this.btnToggleDark = new System.Windows.Forms.Button();
             this.grpOutput = new System.Windows.Forms.GroupBox();
             this.lblResultTitle = new System.Windows.Forms.Label();
             this.lblResult = new System.Windows.Forms.Label();
@@ -126,6 +128,26 @@
             // Let form handle key presses so Enter can trigger calculation
             this.KeyPreview = true;
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.frmBMI_KeyDown);
+            //
+            // btnToggleDark
+            //
+            // position toggle button at bottom-right corner of the form
+            this.btnToggleDark.Location = new System.Drawing.Point(330, 220);
+            this.btnToggleDark.Name = "btnToggleDark";
+            this.btnToggleDark.Size = new System.Drawing.Size(80, 28);
+            this.btnToggleDark.TabIndex = 5;
+            this.btnToggleDark.Text = "夜間模式";
+            this.btnToggleDark.UseVisualStyleBackColor = false;
+            this.btnToggleDark.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnToggleDark.FlatAppearance.BorderSize = 1;
+            this.btnToggleDark.FlatAppearance.BorderColor = System.Drawing.Color.Gray;
+            this.btnToggleDark.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.btnToggleDark.Font = new System.Drawing.Font("Microsoft JhengHei", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.btnToggleDark.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnToggleDark.Click += new System.EventHandler(this.btnToggleDark_Click);
+            this.btnToggleDark.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnToggleDark.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnToggleDark.Visible = true;
             // 
             // grpOutput
             // 
@@ -168,6 +190,9 @@
             this.ClientSize = new System.Drawing.Size(420, 260);
             this.Controls.Add(this.grpInput);
             this.Controls.Add(this.grpOutput);
+            // ensure toggle button appears top-right and on top of other controls
+            this.Controls.Add(this.btnToggleDark);
+            this.btnToggleDark.BringToFront();
             this.Font = new System.Drawing.Font("Microsoft JhengHei", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.Name = "frmBMI";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
