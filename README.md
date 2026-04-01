@@ -4,6 +4,20 @@
 
 這個專案提供基本的 BMI 計算、輸入驗證、結果分類顯示，另外加入了深夜模式切換。
 
+## Screenshots
+
+### 日間模式
+
+![BMI Calculator Light Mode](docs/images/bmi-light-mode.png)
+
+### 深夜模式
+
+![BMI Calculator Dark Mode](docs/images/bmi-dark-mode.png)
+
+### 計算結果
+
+![BMI Calculator Result Dialog](docs/images/bmi-result-dialog.png)
+
 ## Features
 
 - 輸入身高（cm）與體重（kg）後計算 BMI
